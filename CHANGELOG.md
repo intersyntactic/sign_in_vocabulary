@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- README: describes `BotPool` and its separate import, and no longer
+  claims `is_effects` re-exports `SignIn`.
+
 ## 0.1.2
 
 - `BotPool`, `encodeBotPool` and `decodeBotPool` move to a library of their
