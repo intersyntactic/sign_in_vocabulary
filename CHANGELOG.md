@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4
+
+- `decodeSignIn` and `decodeBotPool` no longer repeat the refused value in
+  their `FormatException`: the message is `signIn: not a sign-in` or
+  `botPool: not a bot pool`. A sender could paste a token where a name
+  goes, and an exception's message reaches logs the logbook's readers
+  don't share. The wire format is unchanged.
+
 ## 0.1.3
 
 - README: describes `BotPool` and its separate import, and no longer
