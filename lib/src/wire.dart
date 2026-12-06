@@ -1,17 +1,22 @@
 import 'sign_in.dart';
 
-/// [json] as a [String], or a [FormatException] naming [field].
+/// Refuses [field] as [what]. Every decode refusal in this file goes
+/// through here, and it is never given the refused value: a sender could
+/// paste a token where a name goes, and an exception's message ends up in
+/// logs with readers the logbook doesn't have. [field] is the label the
+/// decoder's caller passed, so a caller must never pass data as it.
+Never _refused(String field, String what) =>
+    throw FormatException('$field: $what');
+
+/// [json] as a [String].
 String _string(Object? json, String field) => switch (json) {
   final String s => s,
-  _ => throw FormatException('$field: not a string'),
+  _ => _refused(field, 'not a string'),
 };
 
 // SignIn
 
 Object? encodeSignIn(SignIn signIn) => signIn.name;
 
-SignIn decodeSignIn(Object? json, [String field = 'signIn']) {
-  final raw = _string(json, field);
-  return SignIn.parse(raw) ??
-      (throw FormatException('$field: not a sign-in ($raw)'));
-}
+SignIn decodeSignIn(Object? json, [String field = 'signIn']) =>
+    SignIn.parse(_string(json, field)) ?? _refused(field, 'not a sign-in');
